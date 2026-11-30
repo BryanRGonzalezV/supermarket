@@ -115,4 +115,7 @@ async function markRead(){try{await rpc('sm_leer_notificaciones');await refreshD
 $('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){state.filters.q=e.target.value;go('articulos')}});
 window.addEventListener('online',()=>refreshData());window.addEventListener('offline',()=>net(false,'Sin internet'));
 (async()=>{render();if(!db){net(false,'No se cargó Supabase');return}let recoveryEvent=false;db.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY'){recoveryEvent=true;setTimeout(()=>go('reset'),0)}});try{const {session}=await result(db.auth.getSession());if(recoveryEvent||location.hash.includes('type=recovery')){go('reset');return}if(session)await startSession();else net(true,'Listo para iniciar sesión')}catch(e){net(false,'Revisa la configuración');toast(e.message,'error')}})();
-</script></body></html>
+</script>
+<script src="pago-retiro.js?v=1"></script>
+</body></html>
+</html>
